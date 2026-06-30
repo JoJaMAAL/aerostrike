@@ -136,6 +136,23 @@ def test_rendering_helpers_smoke() -> None:
     pygame.quit()
 
 
+def test_background_renderer_smoke() -> None:
+    import pygame
+
+    pygame.init()
+    from game.core.data_loader import DataLoader
+    from game.systems.background_system import ThemedBackground
+
+    loader = DataLoader()
+    surface = pygame.Surface((480, 800))
+    for stage_id in ("stage_01", "stage_03", "stage_06"):
+        background = ThemedBackground(loader.load_level(stage_id))
+        background.draw(surface, 120.0)
+    assert surface.get_bounding_rect().width == 480
+    print("background renderer OK")
+    pygame.quit()
+
+
 def test_difficulty_unlock() -> None:
     from game.save.profile_data import ProfileData
 
@@ -168,6 +185,7 @@ if __name__ == "__main__":
     test_objectives()
     test_collision_and_weapons()
     test_rendering_helpers_smoke()
+    test_background_renderer_smoke()
     test_difficulty_unlock()
     test_headless_app_boot()
     print("\nAll tests passed.")

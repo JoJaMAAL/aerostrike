@@ -11,6 +11,7 @@ from game.entities.boss import Boss
 from game.entities.enemy import Enemy
 from game.entities.pickup import Pickup
 from game.entities.survivor import Survivor
+from game.systems.background_system import ThemedBackground
 
 
 class LevelController:
@@ -32,6 +33,7 @@ class LevelController:
         self.pickup_system = pickup_system
         self.rescue_system = rescue_system
         self.diff_mult = DIFFICULTY_PROFILES.get(difficulty, DIFFICULTY_PROFILES["normal"])
+        self.background = ThemedBackground(self.stage)
 
         self.elapsed = 0.0
         self.scroll_speed = self.stage["base_scroll_speed"]
@@ -176,6 +178,8 @@ class LevelController:
             self.objective.stage_complete = True
 
     def draw_background(self, surface, offset_y: float) -> None:
+        self.background.draw(surface, offset_y)
+        return
         color = tuple(self.stage.get("background_color", [20, 40, 70]))
         theme = self.stage.get("theme", "coast")
         w, h = surface.get_size()
