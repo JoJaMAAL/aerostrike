@@ -408,5 +408,3 @@ class GameplayScene(Scene):
             txt = self.font.render("PAUSED - ESC resume", True, (255, 255, 255))
             surface.blit(txt, (SCREEN_WIDTH // 2 - txt.get_width() // 2, SCREEN_HEIGHT // 2))
 
-        controls = self.hud.small_font.render("Arrows/WASD: move | SPACE: shoot | B: bomb | L: laser | H: shield | ESC: pause", True, (140, 160, 190))
-        surface.blit(controls, (10, SCREEN_HEIGHT - 24))

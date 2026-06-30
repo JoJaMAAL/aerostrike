@@ -85,9 +85,29 @@ python3 main.py --stage stage_03 --difficulty hard
 ## Requirements
 
 - Python 3.8+
-- Pygame (`pip install pygame`)
+- Pygame (`pip install -r requirements.txt`)
 
-The launcher itself uses only the standard library.
+### Ubuntu Setup
+
+```bash
+sudo apt update
+sudo apt install python3 python3-venv python3-pip
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python3 main.py
+```
+
+### Windows Setup
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python main.py
+```
+
+The native game does not require browser CDNs. The optional web launcher uses CDN-hosted fonts/icons for its page styling.
 
 ## Project Structure
 

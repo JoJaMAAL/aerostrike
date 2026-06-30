@@ -3,6 +3,7 @@
 import pygame
 
 from game.config import COLORS, SCREEN_WIDTH
+from game.ui.rendering import draw_panel
 
 
 class HUD:
@@ -29,11 +30,15 @@ class HUD:
     ) -> None:
         if not self.font:
             self.init_fonts()
-        bar = pygame.Surface((SCREEN_WIDTH, 36), pygame.SRCALPHA)
-        bar.fill((0, 0, 0, 120))
-        surface.blit(bar, (0, 0))
-        surface.blit(self.font.render(f"Stars: {stars}", True, COLORS["pickup_star"]), (10, 8))
-        surface.blit(self.small_font.render(f"Time: {int(elapsed)}s", True, COLORS["text_dim"]), (140, 10))
+        draw_panel(
+            surface,
+            pygame.Rect(8, 8, SCREEN_WIDTH - 16, 42),
+            fill=(4, 9, 18),
+            border=(44, 145, 220),
+            alpha=165,
+        )
+        surface.blit(self.font.render(f"{stars:06d}", True, COLORS["pickup_star"]), (18, 18))
+        surface.blit(self.small_font.render(f"{int(elapsed):03d}s", True, COLORS["text_dim"]), (120, 21))
         icons = []
         if shield_active:
             icons.append("SHD")
@@ -44,15 +49,17 @@ class HUD:
         if bomb_count:
             icons.append(f"BMBx{bomb_count}")
         if icons:
-            surface.blit(self.small_font.render(" ".join(icons), True, COLORS["accent"]), (260, 10))
-        y = 44
+            surface.blit(self.small_font.render(" ".join(icons), True, COLORS["accent"]), (188, 21))
+        has_boss = boss_name and boss_hp_ratio is not None
+        y = 86 if has_boss else 58
         for line in objective_lines:
             surface.blit(self.small_font.render(line, True, COLORS["text_dim"]), (10, y))
             y += 18
-        if boss_name and boss_hp_ratio is not None:
+        if has_boss:
             bw = SCREEN_WIDTH - 40
             bx = 20
-            by = surface.get_height() - 30
-            pygame.draw.rect(surface, COLORS["hud_bar"], (bx, by, bw, 12), border_radius=4)
-            pygame.draw.rect(surface, COLORS["boss"], (bx, by, int(bw * boss_hp_ratio), 12), border_radius=4)
-            surface.blit(self.small_font.render(boss_name, True, COLORS["text"]), (bx, by - 18))
+            by = 58
+            pygame.draw.rect(surface, (16, 18, 30), (bx, by, bw, 14), border_radius=5)
+            pygame.draw.rect(surface, COLORS["boss"], (bx, by, int(bw * boss_hp_ratio), 14), border_radius=5)
+            pygame.draw.rect(surface, (255, 220, 255), (bx, by, bw, 14), 1, border_radius=5)
+            surface.blit(self.small_font.render(boss_name.upper(), True, COLORS["text"]), (bx, by + 16))

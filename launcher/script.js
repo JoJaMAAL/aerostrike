@@ -212,29 +212,6 @@ function launchRandom() {
 // Keyboard support
 function setupKeyboard() {
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      launchMission();
-    }
-    if (e.key.toLowerCase() === 'r') {
-      launchRandom();
-    }
-    if (e.key === 'ArrowRight' || e.key === 'd') {
-      const idx = stages.findIndex(s => s.id === selectedStage);
-      const next = (idx + 1) % stages.length;
-      selectedStage = stages[next].id;
-      renderStages();
-    }
-    if (e.key === 'ArrowLeft' || e.key === 'a') {
-      const idx = stages.findIndex(s => s.id === selectedStage);
-      const prev = (idx - 1 + stages.length) % stages.length;
-      selectedStage = stages[prev].id;
-      renderStages();
-    }
-  });
-}
-
-function setupKeyboard() {
-  document.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && selectedStage) launchMission();
     if (e.key.toLowerCase() === 'r') launchRandom();
     if (e.key === 'ArrowRight' || e.key === 'd') {
