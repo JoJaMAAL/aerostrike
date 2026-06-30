@@ -71,9 +71,11 @@ class PickupSystem:
             player.heal(25)
         elif ptype == "weapon_upgrade":
             player.weapon_level_temp = min(5, player.weapon_level_temp + 1)
+            self.events.emit("powerup_collected", pickup_type=ptype, position=(pickup.position.x, pickup.position.y))
         elif ptype == "power_core":
             player.weapon_level_temp = min(5, player.weapon_level_temp + 2)  # bigger boost
             # also slight permanent feel via temp max
+            self.events.emit("powerup_collected", pickup_type=ptype, position=(pickup.position.x, pickup.position.y))
         elif ptype == "side_shield":
             player.activate_side_shield()
         elif ptype == "laser":
@@ -94,6 +96,12 @@ class PickupSystem:
                 ship_ids = ["titan", "viper"]
             sid = random.choice(ship_ids)
             self.ship_parts_earned[sid] = self.ship_parts_earned.get(sid, 0) + 1
+        self.events.emit(
+            "pickup_collected",
+            pickup_type=ptype,
+            value=pickup.value,
+            position=(pickup.position.x, pickup.position.y),
+        )
 
     def draw(self, surface) -> None:
         for p in self.pickups:

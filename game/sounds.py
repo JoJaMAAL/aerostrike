@@ -178,10 +178,17 @@ class SoundManager:
         self.shoot: pygame.mixer.Sound | None = None
         self.explode: pygame.mixer.Sound | None = None
         self.hit: pygame.mixer.Sound | None = None
+        self.pickup: pygame.mixer.Sound | None = None
+        self.powerup: pygame.mixer.Sound | None = None
+        self.warning: pygame.mixer.Sound | None = None
+        self.shield: pygame.mixer.Sound | None = None
+        self.boss_explode: pygame.mixer.Sound | None = None
+        self.missile: pygame.mixer.Sound | None = None
         self.music: pygame.mixer.Sound | None = None
 
         try:
             pygame.mixer.init(frequency=SAMPLE_RATE, size=-16, channels=1, buffer=512)
+            pygame.mixer.set_num_channels(16)
             self.enabled = True
             self._build()
         except Exception:
@@ -203,6 +210,30 @@ class SoundManager:
         self.hit = _tone(185, 0.09, volume=0.48, wave="sine")
         if self.hit:
             self.hit.set_volume(0.55)
+
+        self.pickup = _tone(1320, 0.07, volume=0.28, wave="sine")
+        if self.pickup:
+            self.pickup.set_volume(0.42)
+
+        self.powerup = _tone(660, 0.16, volume=0.38, wave="saw", decay=True)
+        if self.powerup:
+            self.powerup.set_volume(0.55)
+
+        self.warning = _tone(320, 0.18, volume=0.35, wave="square", decay=False)
+        if self.warning:
+            self.warning.set_volume(0.42)
+
+        self.shield = _tone(520, 0.2, volume=0.32, wave="sine", decay=True)
+        if self.shield:
+            self.shield.set_volume(0.48)
+
+        self.boss_explode = _explosion(0.95, volume=0.9)
+        if self.boss_explode:
+            self.boss_explode.set_volume(0.82)
+
+        self.missile = _tone(220, 0.08, volume=0.25, wave="saw")
+        if self.missile:
+            self.missile.set_volume(0.35)
 
         # Pre-generate different musics per theme - creative and fitting
         self.music_coast = _build_music("coast")
@@ -234,6 +265,30 @@ class SoundManager:
         if self.enabled and self.hit:
             self.hit.play()
 
+    def play_pickup(self) -> None:
+        if self.enabled and self.pickup:
+            self.pickup.play()
+
+    def play_powerup(self) -> None:
+        if self.enabled and self.powerup:
+            self.powerup.play()
+
+    def play_warning(self) -> None:
+        if self.enabled and self.warning:
+            self.warning.play()
+
+    def play_shield(self) -> None:
+        if self.enabled and self.shield:
+            self.shield.play()
+
+    def play_boss_explode(self) -> None:
+        if self.enabled and self.boss_explode:
+            self.boss_explode.play()
+
+    def play_missile(self) -> None:
+        if self.enabled and self.missile:
+            self.missile.play()
+
     def start_music(self, theme: str = "coast") -> None:
         if not self.enabled:
             return
@@ -251,6 +306,7 @@ class SoundManager:
         elif self.music_coast:
             self.music = self.music_coast
         if self.music:
+            self.music.stop()
             self.music.play(loops=-1)
 
     def stop_music(self) -> None:

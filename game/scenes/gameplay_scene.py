@@ -49,6 +49,8 @@ class GameplayScene(Scene):
         self.events.subscribe("enemy_destroyed", self._on_enemy_destroyed)
         self.events.subscribe("boss_defeated", self._on_boss_defeated)
         self.events.subscribe("player_damaged", self._on_player_hit)
+        self.events.subscribe("pickup_collected", self._on_pickup_collected)
+        self.events.subscribe("powerup_collected", self._on_powerup_collected)
 
     def enter(self) -> None:
         ctx = self.app.mission_context
@@ -106,11 +108,26 @@ class GameplayScene(Scene):
 
     def _on_boss_defeated(self, **_) -> None:
         if self.app.sound:
-            self.app.sound.play_explode()
+            if hasattr(self.app.sound, "play_boss_explode"):
+                self.app.sound.play_boss_explode()
+            else:
+                self.app.sound.play_explode()
 
     def _on_player_hit(self, **_) -> None:
         if self.app.sound:
             self.app.sound.play_hit()
+
+    def _on_pickup_collected(self, pickup_type: str = "", **_) -> None:
+        if not self.app.sound:
+            return
+        if pickup_type in ("shield", "side_shield", "laser", "bomb"):
+            self.app.sound.play_shield()
+        else:
+            self.app.sound.play_pickup()
+
+    def _on_powerup_collected(self, **_) -> None:
+        if self.app.sound:
+            self.app.sound.play_powerup()
 
     def handle_event(self, event) -> None:
         if event.type == pygame.KEYDOWN:
@@ -199,6 +216,14 @@ class GameplayScene(Scene):
 
         self.bg_offset += self.level.scroll_speed * dt
         self.level.update(dt, self.player)
+        if self.level.boss and self.level.boss.active and not getattr(self.level.boss, "warning_played", False):
+            self.level.boss.warning_played = True
+            if self.app.sound and hasattr(self.app.sound, "play_warning"):
+                self.app.sound.play_warning()
+        if self.level.mid_boss and self.level.mid_boss.active and not getattr(self.level.mid_boss, "warning_played", False):
+            self.level.mid_boss.warning_played = True
+            if self.app.sound and hasattr(self.app.sound, "play_warning"):
+                self.app.sound.play_warning()
         self.player.update(dt)
 
         # Enemy engine glow/trail particles (for cooler visuals)

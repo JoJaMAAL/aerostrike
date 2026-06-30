@@ -153,6 +153,45 @@ def test_background_renderer_smoke() -> None:
     pygame.quit()
 
 
+def test_pickup_feedback_events() -> None:
+    from game.core.data_loader import DataLoader
+    from game.core.event_bus import EventBus
+    from game.entities.pickup import Pickup
+    from game.entities.player_ship import PlayerShip
+    from game.save.profile_data import ProfileData
+    from game.systems.pickup_system import PickupSystem
+
+    events = EventBus()
+    seen: list[tuple[str, str]] = []
+    events.subscribe("pickup_collected", lambda pickup_type="", **_: seen.append(("pickup", pickup_type)))
+    events.subscribe("powerup_collected", lambda pickup_type="", **_: seen.append(("powerup", pickup_type)))
+    profile = ProfileData()
+    player = PlayerShip(profile.compute_effective_stats())
+    pickups = PickupSystem(events, DataLoader(), profile)
+
+    pickups.apply_pickup(Pickup("stars", 100, 100, 3), player)
+    pickups.apply_pickup(Pickup("weapon_upgrade", 100, 100, 1), player)
+
+    assert ("pickup", "stars") in seen
+    assert ("pickup", "weapon_upgrade") in seen
+    assert ("powerup", "weapon_upgrade") in seen
+    print("pickup feedback events OK")
+
+
+def test_sound_manager_feedback_methods() -> None:
+    from game.sounds import SoundManager
+
+    sound = SoundManager()
+    sound.play_pickup()
+    sound.play_powerup()
+    sound.play_warning()
+    sound.play_shield()
+    sound.play_boss_explode()
+    sound.play_missile()
+    sound.stop_music()
+    print("sound feedback methods OK")
+
+
 def test_difficulty_unlock() -> None:
     from game.save.profile_data import ProfileData
 
@@ -186,6 +225,8 @@ if __name__ == "__main__":
     test_collision_and_weapons()
     test_rendering_helpers_smoke()
     test_background_renderer_smoke()
+    test_pickup_feedback_events()
+    test_sound_manager_feedback_methods()
     test_difficulty_unlock()
     test_headless_app_boot()
     print("\nAll tests passed.")
