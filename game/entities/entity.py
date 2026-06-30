@@ -8,6 +8,8 @@ from typing import Callable
 
 import pygame
 
+from game.ui.rendering import draw_glow_circle, draw_streak
+
 
 class Entity:
     _id_counter = 0
@@ -145,10 +147,11 @@ class Projectile(Entity):
         if self.team == "player":
             # Dynamic power colors with special effects
             glow = (min(255, c[0] + 90), min(255, c[1] + 90), min(255, 255))
-            pygame.draw.circle(surface, glow, (px, py), r + 2)
+            tail = max(9, int(abs(self.velocity.y) * 0.035))
+            draw_streak(surface, glow, (px, py + tail), (px, py - 4), max(2, r), 150)
+            draw_glow_circle(surface, glow, (px, py), r + 3, 90, 2)
             pygame.draw.circle(surface, c, (px, py), r)
-            # vertical streak
-            pygame.draw.line(surface, glow, (px, py + 2), (px, py - 7), 2)
+            pygame.draw.circle(surface, (255, 255, 245), (px, py - 1), max(1, r - 2))
             # Extra gold sparkle for max power
             if c[0] > 240 and c[1] > 180:  # looks like gold
                 pygame.draw.circle(surface, (255, 255, 220), (px, py - 2), 1)
@@ -161,10 +164,12 @@ class Projectile(Entity):
         else:
             # Enemy shots: hotter core, different for variety
             if r > 6:  # large ones like boss
+                draw_glow_circle(surface, c, (px, py), r + 5, 85, 2)
                 pygame.draw.circle(surface, (255, 100, 50), (px, py), r + 3)
                 pygame.draw.circle(surface, c, (px, py), r)
                 pygame.draw.circle(surface, (255, 200, 100), (px, py), r - 3)
             else:
+                draw_glow_circle(surface, c, (px, py), r + 3, 75, 2)
                 pygame.draw.circle(surface, (255, 180, 100), (px, py), r + 2)
                 pygame.draw.circle(surface, c, (px, py), r)
                 pygame.draw.circle(surface, (255, 255, 220), (px, py), max(1, r - 2))

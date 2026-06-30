@@ -121,6 +121,21 @@ def test_collision_and_weapons() -> None:
     pygame.quit()
 
 
+def test_rendering_helpers_smoke() -> None:
+    import pygame
+
+    pygame.init()
+    from game.ui.rendering import draw_glow_circle, draw_panel, draw_streak
+
+    surface = pygame.Surface((96, 96), pygame.SRCALPHA)
+    draw_glow_circle(surface, (80, 200, 255), (48, 48), 10)
+    draw_streak(surface, (255, 220, 120), (20, 70), (76, 24), 3)
+    draw_panel(surface, pygame.Rect(8, 8, 80, 24))
+    assert surface.get_bounding_rect().width > 0
+    print("rendering helpers OK")
+    pygame.quit()
+
+
 def test_difficulty_unlock() -> None:
     from game.save.profile_data import ProfileData
 
@@ -152,6 +167,7 @@ if __name__ == "__main__":
     test_profile_defaults_and_stage_result()
     test_objectives()
     test_collision_and_weapons()
+    test_rendering_helpers_smoke()
     test_difficulty_unlock()
     test_headless_app_boot()
     print("\nAll tests passed.")
