@@ -51,10 +51,14 @@ class HUD:
         if icons:
             surface.blit(self.small_font.render(" ".join(icons), True, COLORS["accent"]), (188, 21))
         has_boss = boss_name and boss_hp_ratio is not None
-        y = 86 if has_boss else 58
-        for line in objective_lines:
-            surface.blit(self.small_font.render(line, True, COLORS["text_dim"]), (10, y))
-            y += 18
+        objective_summary = "  ".join(
+            line.replace("Enemies:", "E")
+            .replace("Rescued:", "R")
+            .replace("Stars:", "S")
+            .replace("No Hit:", "HIT")
+            for line in objective_lines
+        )
+        surface.blit(self.small_font.render(objective_summary, True, COLORS["text_dim"]), (18, 39))
         if has_boss:
             bw = SCREEN_WIDTH - 40
             bx = 20
