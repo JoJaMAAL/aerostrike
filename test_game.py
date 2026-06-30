@@ -39,6 +39,24 @@ def test_profile_upgrades() -> None:
     print("profile OK")
 
 
+def test_profile_defaults_and_stage_result() -> None:
+    from game.save.profile_data import ProfileData
+
+    profile = ProfileData()
+    assert profile.stars >= 500
+    assert profile.data["ships"]["selected"] == "raptor"
+    assert profile.data["consumables"]["bomb"] == 0
+    assert profile.get_stage_progress("stage_01", "normal") == {}
+
+    profile.record_stage_result("stage_01", "normal", True, ["kills_100", "no_damage"], 125)
+    progress = profile.get_stage_progress("stage_01", "normal")
+    assert progress["completed"] is True
+    assert progress["best_score"] == 125
+    assert sorted(progress["medals"]) == ["kills_100", "no_damage"]
+    assert profile.data["total_medals"] >= 2
+    print("profile defaults OK")
+
+
 def test_objectives() -> None:
     from game.core.event_bus import EventBus
     from game.systems.objective_system import ObjectiveSystem
@@ -131,6 +149,7 @@ def test_headless_app_boot() -> None:
 if __name__ == "__main__":
     test_imports()
     test_profile_upgrades()
+    test_profile_defaults_and_stage_result()
     test_objectives()
     test_collision_and_weapons()
     test_difficulty_unlock()

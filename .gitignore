@@ -28,7 +28,7 @@ env/
 .worktrees/
 
 # Game specific
-save/
+/save/
 
 # Node / Playwright
 node_modules/
