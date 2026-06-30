@@ -1,0 +1,19 @@
+{
+  "medals": [
+    {"id": "kills_100", "name": "Annihilation", "description": "Destroy all enemies"},
+    {"id": "humans_100", "name": "Guardian", "description": "Rescue all survivors"},
+    {"id": "stars_100", "name": "Collector", "description": "Collect all stage stars"},
+    {"id": "no_damage", "name": "Untouched", "description": "Complete without taking damage"}
+  ],
+  "difficulty_unlocks": {
+    "normal": {"required_completions": 0},
+    "hard": {"required_completions": 1, "stage": "stage_01"},
+    "insane": {"required_completions": 1, "stage": "stage_01", "difficulty": "hard", "medals_required": 2}
+  },
+  "card_rules": {
+    "keep_on_death": false,
+    "pity_stages_without_card": 10,
+    "pity_bonus_per_stage": 0.02
+  },
+  "technician_unlock_total_medals": 2
+}

@@ -1,0 +1,101 @@
+{
+  "enemies": {
+    "scout": {
+      "enemy_id": "scout",
+      "hp": 40,
+      "score": 100,
+      "collision_damage": 35,
+      "radius": 14,
+      "speed": 90,
+      "weapon_pattern": "enemy_single_down",
+      "drop_table": "small_enemy_default",
+      "counts_for_100_percent": true,
+      "color": [255, 180, 50]
+    },
+    "fighter": {
+      "enemy_id": "fighter",
+      "hp": 85,
+      "score": 250,
+      "collision_damage": 50,
+      "radius": 18,
+      "speed": 70,
+      "weapon_pattern": "enemy_single_down",
+      "drop_table": "medium_enemy_default",
+      "counts_for_100_percent": true,
+      "color": [220, 60, 60]
+    },
+    "bomber": {
+      "enemy_id": "bomber",
+      "hp": 180,
+      "score": 500,
+      "collision_damage": 55,
+      "radius": 22,
+      "speed": 45,
+      "weapon_pattern": "enemy_single_down",
+      "drop_table": "heavy_enemy_default",
+      "counts_for_100_percent": true,
+      "color": [130, 60, 160]
+    },
+    "turret": {
+      "enemy_id": "turret",
+      "hp": 110,
+      "score": 300,
+      "collision_damage": 35,
+      "radius": 16,
+      "speed": 0,
+      "weapon_pattern": "enemy_single_down",
+      "drop_table": "medium_enemy_default",
+      "counts_for_100_percent": true,
+      "color": [90, 190, 80],
+      "layer": "ground"
+    },
+    "kamikaze": {
+      "enemy_id": "kamikaze",
+      "hp": 22,
+      "score": 120,
+      "collision_damage": 85,
+      "radius": 11,
+      "speed": 150,
+      "weapon_pattern": "enemy_single_down",
+      "drop_table": "small_enemy_default",
+      "counts_for_100_percent": false,
+      "color": [255, 50, 80]
+    },
+    "interceptor": {
+      "enemy_id": "interceptor",
+      "hp": 30,
+      "score": 180,
+      "collision_damage": 30,
+      "radius": 13,
+      "speed": 140,
+      "weapon_pattern": "enemy_single_down",
+      "drop_table": "small_enemy_default",
+      "counts_for_100_percent": true,
+      "color": [100, 200, 255]
+    },
+    "destroyer": {
+      "enemy_id": "destroyer",
+      "hp": 250,
+      "score": 600,
+      "collision_damage": 70,
+      "radius": 26,
+      "speed": 35,
+      "weapon_pattern": "enemy_single_down",
+      "drop_table": "heavy_enemy_default",
+      "counts_for_100_percent": true,
+      "color": [80, 80, 120]
+    },
+    "assault": {
+      "enemy_id": "assault",
+      "hp": 70,
+      "score": 350,
+      "collision_damage": 45,
+      "radius": 19,
+      "speed": 65,
+      "weapon_pattern": "enemy_single_down",
+      "drop_table": "medium_enemy_default",
+      "counts_for_100_percent": true,
+      "color": [255, 120, 50]
+    }
+  }
+}

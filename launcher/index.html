@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroStrike • Launcher</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --bg-dark: #0c1220;
+            --bg-mid: #183a4a;
+            --accent: #40c4ff;
+            --accent-dim: #1e90ff;
+            --text: #e0f0ff;
+            --text-dim: #8aa4c0;
+            --border: #1f3a5f;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+        }
+        
+        .title-font {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.04em;
+        }
+
+        .game-bg {
+            background: 
+                radial-gradient(circle at 50% 20%, #13253a 0%, var(--bg-dark) 70%);
+            position: relative;
+        }
+        
+        .game-bg::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(rgba(64, 196, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(64, 196, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hud-header {
+            background: linear-gradient(to right, rgba(12,18,32,0.95), rgba(24,58,74,0.9));
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.6);
+        }
+
+        .stage-card {
+            transition: all 0.15s cubic-bezier(0.23, 1.0, 0.32, 1);
+            border: 1px solid var(--border);
+            background: #0a0f1c;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stage-card::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -100%;
+            width: 50%; height: 200%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(64, 196, 255, 0.08),
+                transparent
+            );
+            transition: left 0.6s;
+        }
+        
+        .stage-card:hover::after {
+            left: 250%;
+        }
+        
+        .stage-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+            box-shadow: 0 0 0 1px var(--accent-dim);
+        }
+        
+        .stage-card.active {
+            border-color: var(--accent);
+            background: #0f1a2e;
+            box-shadow: 0 0 0 2px rgba(64, 196, 255, 0.25);
+        }
+
+        .mission-btn {
+            background: linear-gradient(90deg, var(--accent), #1e90ff);
+            color: #001a2e;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            transition: all 0.1s ease;
+            box-shadow: 0 4px 15px rgba(64, 196, 255, 0.3);
+        }
+        
+        .mission-btn:hover {
+            filter: brightness(1.15);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(64, 196, 255, 0.4);
+        }
+
+        .mission-btn:active {
+            transform: scale(0.985);
+        }
+
+        .terminal {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            letter-spacing: 0.5px;
+        }
+
+        .scanline {
+            position: relative;
+        }
+        
+        .scanline::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(
+                transparent,
+                transparent 3px,
+                rgba(0, 0, 0, 0.15) 3px,
+                rgba(0, 0, 0, 0.15) 6px
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .status-bar {
+            background: #0a0f1c;
+            border: 1px solid var(--border);
+        }
+
+        .logo-text {
+            font-family: 'Space Grotesk', monospace;
+            letter-spacing: 3px;
+            text-shadow: 0 0 8px rgba(64, 196, 255, 0.5);
+        }
+
+        .stage-card {
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-[#e0f0ff] scanline" style="background: #0c1220;">
+    <div class="max-w-[1100px] mx-auto px-6 pt-6 pb-12 relative z-10">
+        <!-- HUD Header -->
+        <div class="hud-header flex items-center justify-between px-6 py-4 rounded-2xl mb-8 border border-[#1f3a5f]">
+            <div class="flex items-center gap-x-4">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-9 h-9 bg-[#40c4ff] flex items-center justify-center rounded" style="box-shadow: 0 0 12px #40c4ff;">
+                        <i class="fa-solid fa-rocket text-[#0c1220] text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold title-font tracking-[-1.5px] leading-none">AEROSTRIKE</div>
+                        <div class="text-[10px] text-[#8aa4c0] -mt-0.5 font-mono tracking-[2px]">TACTICAL LAUNCH SYSTEM v1.4</div>
+                        <div class="text-[9px] text-[#40c4ff] mt-0.5 font-mono tracking-widest">Designed by Jannik and Grok</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3 text-xs">
+                <div class="px-3 py-1 bg-[#0a0f1c] border border-[#1f3a5f] rounded-full flex items-center gap-x-2 font-mono">
+                    <div class="w-1.5 h-1.5 bg-[#40c4ff] rounded-full animate-pulse"></div>
+                    <span class="text-[#40c4ff]">LOCALHOST:8080</span>
+                </div>
+                <div class="px-2 py-0.5 text-[#8aa4c0] text-[10px]">CONNECTED</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div>
+            <div class="mb-6 px-1">
+                <div class="flex items-baseline justify-between">
+                    <div>
+                        <div class="text-[42px] font-semibold title-font tracking-[-2.5px] leading-none">MISSION CONTROL</div>
+                        <div class="text-[#8aa4c0] text-xl mt-1">Select deployment parameters</div>
+                    </div>
+                    <div class="hidden lg:block text-right text-xs font-mono text-[#8aa4c0]">
+                        7 THEATERS OF OPERATION<br>
+                        <span class="text-[#40c4ff]">DIRECT INJECTION ENABLED</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stages -->
+            <div class="mb-7">
+                <div class="flex items-center px-2 mb-2.5">
+                    <div class="uppercase text-xs tracking-[1.5px] text-[#8aa4c0] font-medium">AVAILABLE THEATERS</div>
+                    <div class="flex-1 mx-3 h-px bg-gradient-to-r from-[#1f3a5f] to-transparent"></div>
+                    <div id="stage-count" class="text-[10px] font-mono text-[#40c4ff]">7 / 7</div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3" id="stage-grid">
+                    <!-- JS populated -->
+                </div>
+            </div>
+
+            <!-- New Enemies -->
+            <div class="mb-7 px-2">
+                <div class="uppercase text-xs tracking-[1.5px] text-[#8aa4c0] font-medium mb-2">MORE ENEMY SHIPS</div>
+                <div class="text-xs flex flex-wrap gap-x-4 gap-y-1 text-[#a3b8d0]">
+                    <span class="font-mono">INTERCEPTOR</span> <span class="text-[#8aa4c0]">• fast agile blue</span>
+                    <span class="font-mono">DESTROYER</span> <span class="text-[#8aa4c0]">• heavy purple tank</span>
+                    <span class="font-mono">ASSAULT</span> <span class="text-[#8aa4c0]">• orange aggressor</span>
+                </div>
+                <div class="text-[10px] text-[#40c4ff] mt-1">+ heavily improved distinct graphics for every ship type</div>
+            </div>
+
+            <!-- Difficulty -->
+            <div class="mb-8">
+                <div class="flex items-center px-2 mb-2.5">
+                    <div class="uppercase text-xs tracking-[1.5px] text-[#8aa4c0] font-medium">THREAT LEVEL</div>
+                    <div class="flex-1 mx-3 h-px bg-gradient-to-r from-[#1f3a5f]"></div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3" id="difficulty-selector">
+                    <div onclick="selectDifficulty('normal')" class="difficulty-btn group cursor-pointer border border-[#1f3a5f] hover:border-[#40c4ff] bg-[#0a0f1c] rounded-2xl px-4 py-3 flex items-center justify-between transition-all active-diff" data-diff="normal">
+                        <div>
+                            <div class="font-semibold text-lg group-hover:text-[#40c4ff]">NORMAL</div>
+                            <div class="text-[10px] text-[#8aa4c0]">Standard engagement</div>
+                        </div>
+                        <i class="fa-solid fa-check text-[#40c4ff] text-xl hidden group-[.active-diff]:block"></i>
+                    </div>
+                    <div onclick="selectDifficulty('hard')" class="difficulty-btn group cursor-pointer border border-[#1f3a5f] hover:border-[#40c4ff] bg-[#0a0f1c] rounded-2xl px-4 py-3 flex items-center justify-between transition-all" data-diff="hard">
+                        <div>
+                            <div class="font-semibold text-lg group-hover:text-[#40c4ff]">HARD</div>
+                            <div class="text-[10px] text-[#8aa4c0]">Elevated resistance</div>
+                        </div>
+                        <i class="fa-solid fa-check text-[#40c4ff] text-xl hidden group-[.active-diff]:block"></i>
+                    </div>
+                    <div onclick="selectDifficulty('insane')" class="difficulty-btn group cursor-pointer border border-[#1f3a5f] hover:border-[#40c4ff] bg-[#0a0f1c] rounded-2xl px-4 py-3 flex items-center justify-between transition-all" data-diff="insane">
+                        <div>
+                            <div class="font-semibold text-lg group-hover:text-[#40c4ff]">INSANE</div>
+                            <div class="text-[10px] text-[#8aa4c0]">Maximum lethality</div>
+                        </div>
+                        <i class="fa-solid fa-check text-[#40c4ff] text-xl hidden group-[.active-diff]:block"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Options -->
+            <div class="flex items-center gap-4 mb-5 px-1">
+                <label class="flex items-center gap-x-2 text-sm cursor-pointer select-none">
+                    <input type="checkbox" id="save-to-file" class="accent-[#40c4ff]" checked>
+                    <span class="text-[#8aa4c0]">Save selection to file</span>
+                </label>
+                
+                <div class="flex-1"></div>
+                
+                <button onclick="launchRandom()" 
+                        class="text-xs px-3 py-1.5 rounded border border-[#1f3a5f] hover:bg-[#0a0f1c] transition-colors flex items-center gap-x-1.5 text-[#8aa4c0]">
+                    <i class="fa-solid fa-random text-xs"></i>
+                    <span>RANDOM</span>
+                </button>
+            </div>
+
+            <!-- Launch Controls -->
+            <div class="flex gap-3">
+                <button onclick="launchMission()" 
+                        class="mission-btn flex-1 py-[17px] rounded-2xl font-bold text-[#0c1220] text-xl flex items-center justify-center gap-x-3 active:scale-[0.985] transition-all shadow-inner">
+                    <i class="fa-solid fa-rocket"></i>
+                    <span class="font-semibold tracking-wider">LAUNCH MISSION</span>
+                </button>
+                
+                <button onclick="window.location.reload()" 
+                        class="px-5 rounded-2xl border border-[#1f3a5f] hover:bg-[#0a0f1c] text-sm transition-all flex items-center">
+                    RESET
+                </button>
+            </div>
+
+            <div class="mt-4">
+                <div id="status" class="terminal text-xs text-[#8aa4c0] min-h-[18px] px-1"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center pb-6 text-[10px] text-[#4a5d78]">
+        AERO STRIKE TACTICAL COMMAND • NATIVE ENGINE • <span class="font-mono">CTRL+C</span> IN TERMINAL TO STOP LAUNCHER<br>
+        <span class="text-[#40c4ff] logo-text text-xs tracking-[4px] mt-1 inline-block">Designed by Jannik and Grok</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

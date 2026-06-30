@@ -1,0 +1,59 @@
+{
+  "stage_id": "stage_05",
+  "name": "Asteroid Fields",
+  "theme": "asteroid",
+  "base_scroll_speed": 75,
+  "duration": 160,
+  "difficulty_scaling_profile": "standard",
+  "background_color": [20, 20, 25],
+  "star_pickups_placed": 16,
+  "waves": [
+    {"time": 2.5, "formation": "scatter", "enemy_type": "scout", "count": 7, "path": "sine_left", "x_start": 130},
+    {"time": 10.0, "formation": "line", "enemy_type": "kamikaze", "count": 4, "path": "dive", "x_start": 200},
+    {"time": 18.0, "formation": "v_shape", "enemy_type": "fighter", "count": 4, "path": "straight_down", "x_start": 160},
+    {"time": 28.0, "formation": "line", "enemy_type": "bomber", "count": 3, "path": "straight_down", "x_start": 240},
+    {"time": 38.0, "formation": "scatter", "enemy_type": "scout", "count": 6, "path": "sine_right", "x_start": 300},
+    {"time": 50.0, "formation": "v_shape", "enemy_type": "kamikaze", "count": 3, "path": "dive", "x_start": 180},
+    {"time": 62.0, "formation": "line", "enemy_type": "fighter", "count": 5, "path": "sine_left", "x_start": 120}
+  ],
+  "rescue_events": [
+    {"time": 14.0, "position": [140, 190], "required_hover_time": 1.4, "zone_radius": 48, "reward_stars": 5},
+    {"time": 45.0, "position": [300, 290], "required_hover_time": 2.1, "zone_radius": 52, "reward_stars": 11}
+  ],
+  "pickup_events": [
+    {"time": 6.0, "type": "stars", "position": [70, -20], "value": 3},
+    {"time": 22.0, "type": "stars", "position": [410, -20], "value": 4},
+    {"time": 47.0, "type": "stars", "position": [250, -20], "value": 7}
+  ],
+  "mid_boss": {
+    "boss_id": "asteroid_mid",
+    "spawn_time": 50.0,
+    "name": "Rock Hammer Interceptor",
+    "max_hp": 315,
+    "phases": [
+      {"hp_threshold": 1.0, "weapon": "boss_salvo", "fire_interval_mult": 1.0},
+      {"hp_threshold": 0.5, "weapon": "boss_radial", "fire_interval_mult": 0.75}
+    ],
+    "drop_table": "boss_default",
+    "radius": 39,
+    "collision_damage": 43
+  },
+  "boss": {
+    "boss_id": "asteroid_final",
+    "spawn_time": 74.0,
+    "name": "Asteroid Harvester Mothership",
+    "max_hp": 2900,
+    "phases": [
+      {"hp_threshold": 1.0, "weapon": "boss_salvo", "fire_interval_mult": 0.95},
+      {"hp_threshold": 0.6, "weapon": "boss_radial", "fire_interval_mult": 0.8},
+      {"hp_threshold": 0.28, "weapon": "boss_missile_barrage", "fire_interval_mult": 0.55}
+    ],
+    "drop_table": "boss_default",
+    "radius": 62,
+    "collision_damage": 125
+  },
+  "reward_table": {
+    "completion_stars": 65,
+    "medal_bonus": 30
+  }
+}

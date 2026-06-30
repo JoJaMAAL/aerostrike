@@ -1,0 +1,41 @@
+{
+  "cards": [
+    {
+      "id": "star_harvest",
+      "name": "Star Harvest",
+      "type": "permanent",
+      "effect": {"star_multiplier": 1.15}
+    },
+    {
+      "id": "iron_skin",
+      "name": "Iron Skin",
+      "type": "permanent",
+      "effect": {"max_hp": 25}
+    },
+    {
+      "id": "rapid_pulse",
+      "name": "Rapid Pulse",
+      "type": "permanent",
+      "effect": {"fire_rate": 0.04}
+    },
+    {
+      "id": "magnet_surge",
+      "name": "Magnet Surge",
+      "type": "permanent",
+      "effect": {"magnet_radius": 40}
+    },
+    {
+      "id": "rescue_boost",
+      "name": "Rescue Boost",
+      "type": "permanent",
+      "effect": {"rescue_speed": 0.3}
+    },
+    {
+      "id": "combat_rush",
+      "name": "Combat Rush",
+      "type": "timed",
+      "duration_missions": 3,
+      "effect": {"main_damage": 15}
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "stage_id": "stage_03",
+  "name": "Deep Space",
+  "theme": "space",
+  "base_scroll_speed": 70,
+  "duration": 155,
+  "difficulty_scaling_profile": "standard",
+  "background_color": [5, 5, 20],
+  "star_pickups_placed": 14,
+  "waves": [
+    {"time": 2.0, "formation": "v_shape", "enemy_type": "scout", "count": 6, "path": "sine_left", "x_start": 150},
+    {"time": 8.0, "formation": "line", "enemy_type": "fighter", "count": 4, "path": "straight_down", "x_start": 200},
+    {"time": 15.0, "formation": "scatter", "enemy_type": "scout", "count": 8, "path": "sine_right", "x_start": 280},
+    {"time": 25.0, "formation": "line", "enemy_type": "kamikaze", "count": 3, "path": "dive", "x_start": 180},
+    {"time": 35.0, "formation": "v_shape", "enemy_type": "fighter", "count": 5, "path": "straight_down", "x_start": 120},
+    {"time": 48.0, "formation": "scatter", "enemy_type": "scout", "count": 7, "path": "sine_left", "x_start": 240},
+    {"time": 60.0, "formation": "line", "enemy_type": "bomber", "count": 2, "path": "straight_down", "x_start": 200},
+    {"time": 68.0, "formation": "scatter", "enemy_type": "kamikaze", "count": 4, "path": "dive", "x_start": 300},
+    {"time": 80.0, "formation": "v_shape", "enemy_type": "assault", "count": 4, "path": "sine_right", "x_start": 180},
+    {"time": 95.0, "formation": "line", "enemy_type": "interceptor", "count": 5, "path": "sine_left", "x_start": 220},
+    {"time": 115.0, "formation": "scatter", "enemy_type": "destroyer", "count": 2, "path": "straight_down", "x_start": 150}
+  ],
+  "rescue_events": [
+    {"time": 12.0, "position": [100, 180], "required_hover_time": 1.6, "zone_radius": 50, "reward_stars": 6},
+    {"time": 40.0, "position": [380, 260], "required_hover_time": 2.0, "zone_radius": 55, "reward_stars": 9}
+  ],
+  "pickup_events": [
+    {"time": 5.0, "type": "stars", "position": [150, -20], "value": 4},
+    {"time": 28.0, "type": "stars", "position": [320, -20], "value": 4},
+    {"time": 52.0, "type": "stars", "position": [240, -20], "value": 6}
+  ],
+  "mid_boss": {
+    "boss_id": "space_mid",
+    "spawn_time": 48.0,
+    "name": "Nebula Raider Corvette",
+    "max_hp": 310,
+    "phases": [
+      {"hp_threshold": 1.0, "weapon": "boss_salvo", "fire_interval_mult": 1.0},
+      {"hp_threshold": 0.5, "weapon": "boss_radial", "fire_interval_mult": 0.7}
+    ],
+    "drop_table": "boss_default",
+    "radius": 38,
+    "collision_damage": 42
+  },
+  "boss": {
+    "boss_id": "space_final",
+    "spawn_time": 72.0,
+    "name": "Void Leviathan Battleship",
+    "max_hp": 2600,
+    "phases": [
+      {"hp_threshold": 1.0, "weapon": "boss_salvo", "fire_interval_mult": 1.0},
+      {"hp_threshold": 0.65, "weapon": "boss_missile_barrage", "fire_interval_mult": 0.85},
+      {"hp_threshold": 0.3, "weapon": "boss_radial", "fire_interval_mult": 0.55}
+    ],
+    "drop_table": "boss_default",
+    "radius": 55,
+    "collision_damage": 110
+  },
+  "reward_table": {
+    "completion_stars": 55,
+    "medal_bonus": 25
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "ships": {
+    "raptor": {
+      "ship_id": "raptor",
+      "name": "Raptor",
+      "base_hp_modifier": 1.0,
+      "speed_modifier": 1.0,
+      "main_weapon_modifier": 1.0,
+      "special_trait": "balanced",
+      "unlock_condition": {"ship_parts_required": 0},
+      "color": [80, 200, 255]
+    },
+    "titan": {
+      "ship_id": "titan",
+      "name": "Titan",
+      "base_hp_modifier": 1.4,
+      "speed_modifier": 0.85,
+      "main_weapon_modifier": 0.9,
+      "special_trait": "heavy",
+      "unlock_condition": {"ship_parts_required": 5},
+      "color": [120, 140, 200]
+    },
+    "viper": {
+      "ship_id": "viper",
+      "name": "Viper",
+      "base_hp_modifier": 0.75,
+      "speed_modifier": 1.2,
+      "main_weapon_modifier": 1.25,
+      "special_trait": "glass_cannon",
+      "unlock_condition": {"ship_parts_required": 8},
+      "color": [255, 100, 120]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "paths": {
+    "straight_down": {"type": "linear", "vx": 0, "vy": 1},
+    "sine_left": {"type": "sine", "amplitude": 80, "frequency": 1.5, "vy": 0.8},
+    "sine_right": {"type": "sine", "amplitude": 80, "frequency": 1.5, "phase": 3.14, "vy": 0.8},
+    "dive_and_exit": {"type": "dive", "dive_speed": 200, "exit_y": 900},
+    "dive": {"type": "dive", "dive_speed": 180},
+    "ground_stationary": {"type": "stationary", "ground_y": 680},
+    "boss_entry": {"type": "boss_entry", "target_y": 180, "speed": 60}
+  }
+}

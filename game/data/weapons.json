@@ -1,0 +1,77 @@
+{
+  "weapons": {
+    "main_cannon": {
+      "weapon_id": "main_cannon",
+      "fire_interval": 0.09,
+      "projectile_type": "player_bullet_small",
+      "damage": 10,
+      "spread": 0,
+      "projectiles_per_shot": 1,
+      "muzzle_points": ["center"],
+      "scales_with_upgrade": true
+    },
+    "wing_cannon": {
+      "weapon_id": "wing_cannon",
+      "fire_interval": 0.11,
+      "projectile_type": "player_bullet_small",
+      "damage": 8,
+      "spread": 0.08,
+      "projectiles_per_shot": 1,
+      "muzzle_points": ["left", "right"],
+      "scales_with_upgrade": true
+    },
+    "missile": {
+      "weapon_id": "missile",
+      "fire_interval": 1.8,
+      "projectile_type": "player_missile",
+      "damage": 45,
+      "spread": 0,
+      "projectiles_per_shot": 1,
+      "muzzle_points": ["center"],
+      "scales_with_upgrade": true,
+      "homing": true
+    },
+    "enemy_single_down": {
+      "weapon_id": "enemy_single_down",
+      "fire_interval": 1.2,
+      "projectile_type": "enemy_bullet",
+      "damage": 18,
+      "spread": 0,
+      "projectiles_per_shot": 1,
+      "muzzle_points": ["center"],
+      "scales_with_upgrade": false
+    },
+    "boss_salvo": {
+      "weapon_id": "boss_salvo",
+      "fire_interval": 1.8,
+      "projectile_type": "enemy_bullet_large",
+      "damage": 15,
+      "spread": 0.35,
+      "projectiles_per_shot": 2,
+      "muzzle_points": ["left", "center", "right"],
+      "scales_with_upgrade": false
+    },
+    "boss_radial": {
+      "weapon_id": "boss_radial",
+      "fire_interval": 3.5,
+      "projectile_type": "enemy_bullet_large",
+      "damage": 10,
+      "spread": 0,
+      "projectiles_per_shot": 1,
+      "muzzle_points": ["center"],
+      "pattern": "radial",
+      "scales_with_upgrade": false
+    },
+    "boss_missile_barrage": {
+      "weapon_id": "boss_missile_barrage",
+      "fire_interval": 4.0,
+      "projectile_type": "player_missile",
+      "damage": 18,
+      "spread": 0.2,
+      "projectiles_per_shot": 2,
+      "muzzle_points": ["left", "center", "right"],
+      "homing": true,
+      "scales_with_upgrade": false
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "projectiles": {
+    "player_bullet_small": {"speed": 520, "radius": 4, "color": [120, 220, 255]},
+    "player_missile": {"speed": 340, "radius": 6, "color": [255, 200, 80]},
+    "enemy_bullet": {"speed": 280, "radius": 5, "color": [255, 100, 80]},
+    "enemy_bullet_large": {"speed": 220, "radius": 7, "color": [255, 60, 120]}
+  }
+}

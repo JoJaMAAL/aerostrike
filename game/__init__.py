@@ -1,0 +1,1 @@
+"""AeroStrike - vertical progression-based arcade shooter."""

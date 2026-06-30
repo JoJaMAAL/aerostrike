@@ -1,0 +1,59 @@
+{
+  "stage_id": "stage_06",
+  "name": "Sun Orbit",
+  "theme": "sun",
+  "base_scroll_speed": 90,
+  "duration": 150,
+  "difficulty_scaling_profile": "standard",
+  "background_color": [55, 18, 5],
+  "star_pickups_placed": 12,
+  "waves": [
+    {"time": 2.0, "formation": "line", "enemy_type": "fighter", "count": 4, "path": "straight_down", "x_start": 140},
+    {"time": 9.0, "formation": "scatter", "enemy_type": "scout", "count": 8, "path": "sine_right", "x_start": 220},
+    {"time": 17.0, "formation": "v_shape", "enemy_type": "kamikaze", "count": 4, "path": "dive", "x_start": 170},
+    {"time": 27.0, "formation": "line", "enemy_type": "bomber", "count": 2, "path": "straight_down", "x_start": 260},
+    {"time": 36.0, "formation": "scatter", "enemy_type": "fighter", "count": 5, "path": "sine_left", "x_start": 110},
+    {"time": 48.0, "formation": "line", "enemy_type": "turret", "count": 2, "path": "ground_stationary", "x_start": 130},
+    {"time": 58.0, "formation": "v_shape", "enemy_type": "scout", "count": 6, "path": "straight_down", "x_start": 300}
+  ],
+  "rescue_events": [
+    {"time": 13.0, "position": [90, 175], "required_hover_time": 1.5, "zone_radius": 50, "reward_stars": 6},
+    {"time": 39.0, "position": [390, 275], "required_hover_time": 1.8, "zone_radius": 53, "reward_stars": 9}
+  ],
+  "pickup_events": [
+    {"time": 4.0, "type": "stars", "position": [120, -20], "value": 3},
+    {"time": 20.0, "type": "stars", "position": [350, -20], "value": 4},
+    {"time": 43.0, "type": "stars", "position": [230, -20], "value": 6}
+  ],
+  "mid_boss": {
+    "boss_id": "sun_mid",
+    "spawn_time": 47.0,
+    "name": "Solar Flare Skiff",
+    "max_hp": 310,
+    "phases": [
+      {"hp_threshold": 1.0, "weapon": "boss_missile_barrage", "fire_interval_mult": 1.0},
+      {"hp_threshold": 0.5, "weapon": "boss_salvo", "fire_interval_mult": 0.8}
+    ],
+    "drop_table": "boss_default",
+    "radius": 41,
+    "collision_damage": 44
+  },
+  "boss": {
+    "boss_id": "sun_final",
+    "spawn_time": 70.0,
+    "name": "Inferno Plasma Cruiser",
+    "max_hp": 2800,
+    "phases": [
+      {"hp_threshold": 1.0, "weapon": "boss_radial", "fire_interval_mult": 1.0},
+      {"hp_threshold": 0.65, "weapon": "boss_salvo", "fire_interval_mult": 0.75},
+      {"hp_threshold": 0.3, "weapon": "boss_missile_barrage", "fire_interval_mult": 0.5}
+    ],
+    "drop_table": "boss_default",
+    "radius": 60,
+    "collision_damage": 120
+  },
+  "reward_table": {
+    "completion_stars": 70,
+    "medal_bonus": 32
+  }
+}

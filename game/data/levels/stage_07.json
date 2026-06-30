@@ -1,0 +1,61 @@
+{
+  "stage_id": "stage_07",
+  "name": "Gun Field",
+  "theme": "gun",
+  "base_scroll_speed": 80,
+  "duration": 170,
+  "difficulty_scaling_profile": "standard",
+  "background_color": [25, 28, 35],
+  "star_pickups_placed": 18,
+  "waves": [
+    {"time": 2.0, "formation": "line", "enemy_type": "turret", "count": 3, "path": "ground_stationary", "x_start": 130},
+    {"time": 8.0, "formation": "scatter", "enemy_type": "scout", "count": 6, "path": "sine_left", "x_start": 190},
+    {"time": 16.0, "formation": "v_shape", "enemy_type": "fighter", "count": 4, "path": "straight_down", "x_start": 250},
+    {"time": 25.0, "formation": "line", "enemy_type": "kamikaze", "count": 5, "path": "dive", "x_start": 160},
+    {"time": 35.0, "formation": "scatter", "enemy_type": "bomber", "count": 2, "path": "straight_down", "x_start": 210},
+    {"time": 46.0, "formation": "line", "enemy_type": "turret", "count": 4, "path": "ground_stationary", "x_start": 100},
+    {"time": 58.0, "formation": "v_shape", "enemy_type": "fighter", "count": 5, "path": "sine_right", "x_start": 280},
+    {"time": 70.0, "formation": "scatter", "enemy_type": "kamikaze", "count": 4, "path": "dive", "x_start": 320}
+  ],
+  "rescue_events": [
+    {"time": 20.0, "position": [110, 195], "required_hover_time": 1.6, "zone_radius": 52, "reward_stars": 7},
+    {"time": 50.0, "position": [370, 305], "required_hover_time": 2.0, "zone_radius": 50, "reward_stars": 12}
+  ],
+  "pickup_events": [
+    {"time": 5.0, "type": "stars", "position": [60, -20], "value": 3},
+    {"time": 18.0, "type": "stars", "position": [400, -20], "value": 5},
+    {"time": 40.0, "type": "stars", "position": [220, -20], "value": 5},
+    {"time": 62.0, "type": "stars", "position": [150, -20], "value": 4}
+  ],
+  "mid_boss": {
+    "boss_id": "gun_mid",
+    "spawn_time": 55.0,
+    "name": "Turret Command Barge",
+    "max_hp": 330,
+    "phases": [
+      {"hp_threshold": 1.0, "weapon": "boss_salvo", "fire_interval_mult": 0.95},
+      {"hp_threshold": 0.5, "weapon": "boss_radial", "fire_interval_mult": 0.7}
+    ],
+    "drop_table": "boss_default",
+    "radius": 43,
+    "collision_damage": 48
+  },
+  "boss": {
+    "boss_id": "gun_final",
+    "spawn_time": 78.0,
+    "name": "Ordnance Overlord Dreadnaught",
+    "max_hp": 3500,
+    "phases": [
+      {"hp_threshold": 1.0, "weapon": "boss_salvo", "fire_interval_mult": 0.8},
+      {"hp_threshold": 0.55, "weapon": "boss_missile_barrage", "fire_interval_mult": 0.6},
+      {"hp_threshold": 0.25, "weapon": "boss_radial", "fire_interval_mult": 0.35}
+    ],
+    "drop_table": "boss_default",
+    "radius": 65,
+    "collision_damage": 140
+  },
+  "reward_table": {
+    "completion_stars": 80,
+    "medal_bonus": 35
+  }
+}

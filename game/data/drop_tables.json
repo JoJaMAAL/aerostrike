@@ -1,0 +1,44 @@
+{
+  "drop_tables": {
+    "small_enemy_default": {
+      "drops": [
+        {"type": "stars", "chance": 0.82, "amount_min": 1, "amount_max": 3},
+        {"type": "health", "chance": 0.04},
+        {"type": "weapon_upgrade", "chance": 0.09},
+        {"type": "power_core", "chance": 0.02},
+        {"type": "side_shield", "chance": 0.02},
+        {"type": "card_box", "chance": 0.01}
+      ]
+    },
+    "medium_enemy_default": {
+      "drops": [
+        {"type": "stars", "chance": 0.82, "amount_min": 2, "amount_max": 5},
+        {"type": "health", "chance": 0.06},
+        {"type": "weapon_upgrade", "chance": 0.10},
+        {"type": "shield", "chance": 0.015},
+        {"type": "power_core", "chance": 0.025},
+        {"type": "side_shield", "chance": 0.02},
+        {"type": "card_box", "chance": 0.015}
+      ]
+    },
+    "heavy_enemy_default": {
+      "drops": [
+        {"type": "stars", "chance": 0.75, "amount_min": 5, "amount_max": 12},
+        {"type": "health", "chance": 0.10},
+        {"type": "bomb", "chance": 0.06},
+        {"type": "weapon_upgrade", "chance": 0.08},
+        {"type": "power_core", "chance": 0.04},
+        {"type": "side_shield", "chance": 0.03},
+        {"type": "ship_part", "chance": 0.03},
+        {"type": "card_box", "chance": 0.025}
+      ]
+    },
+    "boss_default": {
+      "drops": [
+        {"type": "stars", "chance": 1.0, "amount_min": 30, "amount_max": 50},
+        {"type": "card_box", "chance": 0.25},
+        {"type": "ship_part", "chance": 0.15}
+      ]
+    }
+  }
+}

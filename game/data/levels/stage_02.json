@@ -1,0 +1,62 @@
+{
+  "stage_id": "stage_02",
+  "name": "Urban Siege",
+  "theme": "city",
+  "base_scroll_speed": 95,
+  "duration": 160,
+  "difficulty_scaling_profile": "standard",
+  "background_color": [30, 25, 45],
+  "star_pickups_placed": 15,
+  "waves": [
+    {"time": 3.0, "formation": "line", "enemy_type": "scout", "count": 5, "path": "straight_down", "x_start": 100},
+    {"time": 10.0, "formation": "v_shape", "enemy_type": "fighter", "count": 4, "path": "sine_left", "x_start": 280},
+    {"time": 20.0, "formation": "scatter", "enemy_type": "scout", "count": 8, "path": "sine_right", "x_start": 200},
+    {"time": 30.0, "formation": "line", "enemy_type": "turret", "count": 3, "path": "ground_stationary", "x_start": 120},
+    {"time": 42.0, "formation": "line", "enemy_type": "bomber", "count": 3, "path": "straight_down", "x_start": 240},
+    {"time": 55.0, "formation": "v_shape", "enemy_type": "fighter", "count": 6, "path": "dive_and_exit", "x_start": 240},
+    {"time": 62.0, "formation": "scatter", "enemy_type": "kamikaze", "count": 4, "path": "dive", "x_start": 200},
+    {"time": 80.0, "formation": "line", "enemy_type": "fighter", "count": 6, "path": "straight_down", "x_start": 130},
+    {"time": 100.0, "formation": "v_shape", "enemy_type": "bomber", "count": 3, "path": "straight_down", "x_start": 220},
+    {"time": 120.0, "formation": "scatter", "enemy_type": "scout", "count": 7, "path": "sine_right", "x_start": 280},
+    {"time": 140.0, "formation": "line", "enemy_type": "kamikaze", "count": 5, "path": "dive", "x_start": 160}
+  ],
+  "mid_boss": {
+    "boss_id": "city_mid",
+    "spawn_time": 50.0,
+    "name": "Skyline Enforcer Drone",
+    "max_hp": 320,
+    "phases": [
+      {"hp_threshold": 1.0, "weapon": "boss_salvo", "fire_interval_mult": 1.0},
+      {"hp_threshold": 0.5, "weapon": "boss_missile_barrage", "fire_interval_mult": 0.75}
+    ],
+    "drop_table": "boss_default",
+    "radius": 42,
+    "collision_damage": 45
+  },
+  "rescue_events": [
+    {"time": 18.0, "position": [200, 220], "required_hover_time": 2.0, "zone_radius": 50, "reward_stars": 6},
+    {"time": 48.0, "position": [320, 300], "required_hover_time": 2.2, "zone_radius": 55, "reward_stars": 12}
+  ],
+  "pickup_events": [
+    {"time": 12.0, "type": "stars", "position": [100, -20], "value": 4},
+    {"time": 38.0, "type": "stars", "position": [380, -20], "value": 5}
+  ],
+  "boss": {
+    "boss_id": "city_final",
+    "spawn_time": 75.0,
+    "name": "Metropolis Assault Carrier",
+    "max_hp": 2800,
+    "phases": [
+      {"hp_threshold": 1.0, "weapon": "boss_salvo", "fire_interval_mult": 1.0},
+      {"hp_threshold": 0.6, "weapon": "boss_missile_barrage", "fire_interval_mult": 0.85},
+      {"hp_threshold": 0.3, "weapon": "boss_radial", "fire_interval_mult": 0.6}
+    ],
+    "drop_table": "boss_default",
+    "radius": 60,
+    "collision_damage": 130
+  },
+  "reward_table": {
+    "completion_stars": 75,
+    "medal_bonus": 30
+  }
+}
